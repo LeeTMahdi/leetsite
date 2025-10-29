@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> — Animated</title>
+  <meta name="description" content="Mahdi_LeeT — gaming profile with clean layout & stylish animations" />
+
+  <style>
+   .avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid rgba(0, 255, 136, 0.4);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
+  transition: all 0.25s ease;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+.avatar:hover {
+  box-shadow: 0 0 35px rgba(0, 255, 136, 0.8),
+              0 0 18px rgba(0, 255, 136, 0.5);
+  border-color: rgba(0, 255, 136, 0.9);
+  transform: scale(1.04);
+}
+
+   :root{
+      --bg:#000000;
+      --panel:#040405; /* darker panel */
+      --neon:#00ff88;
+      --muted:#9aa3a3;
+      --glass: rgba(255,255,255,0.02);
+      --radius:18px;
+      --maxw:980px;
+      font-family: 'Orbitron', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--neon);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+    /* Background image (clear, no blur) */
+    .bg-root{position:fixed;inset:0;overflow:hidden;z-index:-100}
+    .bg-image{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;filter:contrast(.85) saturate(.9);transform-origin:center}
+    .bg-edge{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(0,0,0,0.82), rgba(0,0,0,0.28) 30%, transparent 55%);} .bg-edge.right{background:linear-gradient(270deg, rgba(0,0,0,0.82), rgba(0,0,0,0.28) 30%, transparent 55%)}
+    .bg-top{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(0,0,0,0.82), rgba(0,0,0,0.12) 30%, transparent 60%)}
+    .grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.04;background-image:radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);background-size:6px 6px;filter:blur(.2px)}
+
+    .wrap{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:48px 28px}
+
+    /* card with darker panel to emphasize black theme */
+    .card{width:100%;max-width:var(--maxw);background:linear-gradient(180deg, rgba(6,6,6,0.9), rgba(8,8,8,0.85));border-radius:calc(var(--radius) + 6px);padding:36px;box-shadow:0 12px 80px rgba(0,0,0,0.85);border:1px solid rgba(0,255,136,0.04);backdrop-filter: blur(6px);display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;position:relative;overflow:visible}
+    @media (max-width:980px){ .card{grid-template-columns:1fr; padding:26px} .side{order:2} }
+
+    .brand{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+
+    /* glitch neon title */
+    .glitch-wrap{position:relative;display:inline-block}
+    h1{font-size:48px;line-height:1;letter-spacing:4px;margin-bottom:6px;color:var(--neon);text-shadow:0 0 20px rgba(0,255,136,0.22);display:inline-block;position:relative}
+
+    /* three-layer glitch using pseudo elements */
+    .glitch{position:relative;color:var(--neon)}
+    .glitch::before, .glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+    .glitch::before{left:2px;text-shadow:-6px 0 rgba(0,255,136,0.08);clip-path:polygon(0 0,100% 0,100% 74%,0 70%);transform:translate3d(-2px,0,0);opacity:0.9}
+    .glitch::after{left:-2px;text-shadow:6px 0 rgba(0,255,136,0.12);clip-path:polygon(0 30%,100% 24%,100% 100%,0 100%);transform:translate3d(2px,0,0);opacity:0.85}
+
+    /* animated glitch slices */
+    @keyframes glitchShift{
+      0%{transform:translate3d(0,0,0)}
+      20%{transform:translate3d(-6px,-2px,0)}
+      40%{transform:translate3d(4px,2px,0)}
+      60%{transform:translate3d(-3px,1px,0)}
+      80%{transform:translate3d(2px,-1px,0)}
+      100%{transform:translate3d(0,0,0)}
+    }
+    .glitch.glitching::before{animation:glitchShift 800ms linear infinite}
+    .glitch.glitching::after{animation:glitchShift 1100ms linear infinite}
+
+    /* occasional noise lines */
+    .glitch-noise{position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg, transparent, rgba(0,255,136,0.12), transparent);transform:translateY(-20px);opacity:0;pointer-events:none}
+    .glitch.glitching .glitch-noise{animation:noiseFlash .9s linear infinite}
+    @keyframes noiseFlash{0%{opacity:0;transform:translateY(-6px)}50%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(6px)}}
+
+    h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:4px;margin-bottom:18px}
+    p{color:rgba(255,255,255,0.92);font-size:15px;line-height:1.6;margin-bottom:22px}
+
+    /* remove Contact/About so no styles for them needed */
+
+    .side{display:flex;flex-direction:column;gap:16px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(10,10,10,0.6), rgba(8,8,8,0.35));border:1px solid rgba(255,255,255,0.02)}
+    .avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid rgba(0, 255, 136, 0.4);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
+  transition: all 0.25s ease;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+.avatar:hover {
+  box-shadow: 0 0 35px rgba(0, 255, 136, 0.8),
+              0 0 18px rgba(0, 255, 136, 0.5);
+  border-color: rgba(0, 255, 136, 0.9);
+  transform: scale(1.04);
+}
+;overflow:hidden}
+
+    /* social buttons: no particles, only pulsing neon (icon + text) */
+    .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:12px}
+    .social-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:140px;height:52px;padding:0 18px;border-radius:14px;border:1px solid rgba(0,255,136,0.08);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));text-decoration:none;color:var(--neon);font-size:15px;font-weight:600;transition:all .12s ease;backdrop-filter: blur(6px);overflow:visible}
+    .social-btn img{width:22px;height:22px;display:block;filter:drop-shadow(0 0 6px rgba(0,255,136,0.14))}
+
+    /* pulsing neon that's energy/tap-like */
+    @keyframes pulseTap{0%{box-shadow:0 0 0 0 rgba(0,255,136,0.12)}30%{box-shadow:0 0 32px 8px rgba(0,255,136,0.12)}60%{box-shadow:0 0 8px 3px rgba(0,255,136,0.08)}100%{box-shadow:0 0 0 0 rgba(0,255,136,0.0)}}
+    .social-btn:focus,.social-btn:hover{transform:translateY(-4px) scale(1.02);animation:pulseTap .9s ease-in-out}
+
+    /* Remove join discord link entirely (no .links) */
+
+    footer{grid-column:1 / -1;margin-top:8px;color:#000000;font-size:13px;text-align:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    a:focus{outline:2px dashed rgba(0,255,136,0.18);outline-offset:3px}
+
+    @media (max-width:480px){ .socials a{min-width:120px;height:44px;font-size:13px} .avatar{width:110px;height:110px} h1{font-size:34px} }
+  </style>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-root" aria-hidden="true">
+    <div class="bg-image" id="bgImage" style="background-image:url('photo_2025-10-28_22-48-02.jpg');"></div>
+    <div class="bg-edge"></div>
+    <div class="bg-edge right"></div>
+    <div class="bg-top"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="wrap">
+    <main class="card" role="main">
+      <section class="brand">
+        <div class="tag"></div>
+        <div class="glitch-wrap">
+          <h1 id="title" class="glitch" data-text="Mahdi_LeeT">Mahdi_LeeT</h1>
+          <div class="glitch-noise"></div>
+        </div>
+        <h2>The calm before the clutch</h2>
+
+        <p>I'm <strong>Mahdi_LeeT</strong> — a Counter-Strike player who plays with calm focus and sharp aim. Every clutch starts with patience, every round is a new chance to get better.</p>
+
+      </section>
+
+      <aside class="side" aria-label="Profile panel">
+        <div class="avatar" id="avatar">
+  <img src="avatar.jpg" alt="Mahdi_LeeT Avatar">
+</div>
+
+<div style="text-align:center">
+  <div style="color:var(--muted);font-size:13px;margin-bottom:6px">
+    Connect with me
+  </div>
+  <div class="socials">
+    <!-- دکمه‌های شبکه اجتماعی‌ات (Instagram, Telegram و غیره) همینجا هستن -->
+  </div>
+</div>
+
+
+        <div style="text-align:center">
+          <div style="color:var(--muted);font-size:13px;margin-bottom:6px"></div>
+          <div class="socials">
+            <a class="social-btn instagram" href="https://instagram.com/Tak._.Mahdi" target="_blank" aria-label="Instagram">
+              <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"> Instagram
+            </a>
+            <a class="social-btn discord" href="https://discord.com/shoreshi" target="_blank" aria-label="Discord">
+              <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg" alt="Discord"> Discord
+            </a>
+            <a class="social-btn telegram" href="https://t.me/Mahdi_LeeT" target="_blank" aria-label="Telegram">
+              <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram"> Telegram
+            </a>
+          </div>
+        </div>
+
+      </aside>
+
+      <footer>© 2025 Mahdi_LeeT — All Rights Reserved</footer>
+    
+      
+      
+      
+
+
+
+
+        <!-- === Embedded Videos Inside Card === -->
+        <div class="videos-inside-card" style="width:100%;margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:36px;">
+          <div style="width:100%;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 30px rgba(0,255,136,0.35);animation:pulseNeon 3s ease-in-out infinite;">
+            <iframe width="100%" height="420" src="https://www.youtube.com/embed/zeMlN0W7Jlc" title="Video 1" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div style="width:100%;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 30px rgba(0,255,136,0.35);animation:pulseNeon 3s ease-in-out infinite;">
+            <iframe width="100%" height="420" src="https://www.youtube.com/embed/I6LJLs52Nug" title="Video 2" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div style="width:100%;max-width:900px;border-radius:14px;overflow:hidden;box-shadow:0 0 30px rgba(0,255,136,0.35);animation:pulseNeon 3s ease-in-out infinite;">
+            <iframe width="100%" height="420" src="https://www.youtube.com/embed/3-ysBIbc1eA" title="Video 3" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+        <style>
+          @keyframes pulseNeon {
+            0% { box-shadow:0 0 15px rgba(0,255,136,0.25),0 0 35px rgba(0,255,136,0.15); }
+            50% { box-shadow:0 0 35px rgba(0,255,136,0.4),0 0 70px rgba(0,255,136,0.25); }
+            100% { box-shadow:0 0 15px rgba(0,255,136,0.25),0 0 35px rgba(0,255,136,0.15); }
+          }
+        </style>
+
+</main>
+  </div>
+
+  <script>
+    // title small intro split animation
+    (function(){
+      const el=document.getElementById('title');
+      const text=el.textContent.trim();
+      el.textContent='';
+      const frag=document.createDocumentFragment();
+      for(let i=0;i<text.length;i++){
+        const ch=text[i];
+        const s=document.createElement('span');
+        s.textContent=ch===' ' ? '\u00A0' : ch;
+        frag.appendChild(s);
+        setTimeout(()=>s.classList.add('appear'),40*i + Math.random()*40)
+      }
+      el.appendChild(frag);
+    })();
+
+    // trigger glitch effect occasionally for neon feel
+    (function(){
+      const g = document.querySelector('.glitch');
+      function kick(){ g.classList.add('glitching'); setTimeout(()=>g.classList.remove('glitching'), 900 + Math.random()*600); }
+      // random kicks
+      let t=0; function loop(){ t = 3000 + Math.random()*5000; setTimeout(()=>{ kick(); loop(); }, t);} loop();
+      // also kick on hover/focus
+      g.addEventListener('mouseenter', ()=>{ g.classList.add('glitching'); });
+      g.addEventListener('mouseleave', ()=>{ g.classList.remove('glitching'); });
+      g.addEventListener('focus', ()=>{ g.classList.add('glitching'); });
+      g.addEventListener('blur', ()=>{ g.classList.remove('glitching'); });
+    })();
+
+    // background parallax micro movement
+    (function(){
+      const bg = document.getElementById('bgImage');
+      let w=window.innerWidth,h=window.innerHeight;
+      window.addEventListener('resize', ()=>{w=window.innerWidth;h=window.innerHeight});
+      window.addEventListener('mousemove', (e)=>{
+        const nx = (e.clientX / w - 0.5) * 18; const ny = (e.clientY / h - 0.5) * 12;
+        bg.style.transform = `translate3d(${nx}px, ${ny}px, 0) scale(1.02)`;
+      });
+    })();
+
+  </script>
+
+  </body>
+</html>
